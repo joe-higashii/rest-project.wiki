@@ -21,7 +21,7 @@ The **REST Project** is a flexible, and well-documented **REST API** for managin
 - **Authentication and Authorization:** With Spring Security and JWT for secure access.
 - **Full CRUD Operations:** For cloud vendors, services, clients, and usage contracts.
 - **Advanced Queries:** Including pagination, sorting, filtering, and statistics.
-- **High Scalability:** Ready to handle large datasets with pagination and caching.
+- **High Scalability:** Ready to handle large datasets with pagination, caching, and rate limiting.
 - **Production-Ready Logging:** Configured logs in JSON format for structured monitoring.
 - **Extensibility:** Easily extendable with modular service and repository layers.
 
@@ -62,15 +62,21 @@ The **REST Project** is a flexible, and well-documented **REST API** for managin
     ```
 
 ### **6. Enhanced Logging**
+- Automatic logging for method entry, exit, and exceptions in services using Spring AOP.  
 - JSON-based structured logs for production readiness using Logback and Logstash.
 
-### **7. Documentation**
+### **7. Rate Limiting**
+- Protect critical endpoints from abuse by limiting the number of requests per IP (100 requests per minute).  
+- Returns **429 Too Many Requests** when the limit is exceeded.
+
+### **8. Documentation**
 - Fully interactive API documentation via Swagger/OpenAPI:
     - URL: `http://localhost:8080/swagger-ui/index.html`
 
 ---
 
 ## **Technologies Used**
+
 - **Spring Boot 3.0**: Framework for application development.  
 - **Spring Security**: For authentication and authorization.  
 - **JWT (JSON Web Tokens)**: For token-based authentication.  
@@ -145,14 +151,19 @@ The **REST Project** is a flexible, and well-documented **REST API** for managin
 
 ### **1. DTO Usage**
 - **Input DTOs:** Ensure safe data input (e.g., `CreateClientRequest`, `UpdateCloudVendorRequest`).  
-- **Output DTOs:** Provide secure and concise responses (e.g., `ClientDTO`, `UsageContractDTO`).
+- **Output DTOs:** Provide secure and concise responses (e.g., `ClientDTO`, `UsageContractDTO`).  
+- **BaseDTO:** Reduces duplication by centralizing common fields (e.g., `id`).
 
 ### **2. Error Handling**
 Centralized in a `GlobalExceptionHandler`:
-- Custom exceptions like `ResourceNotFoundException`.  
+- Custom exceptions like `ResourceNotFoundException`, `BadRequestException`.  
 - Structured error responses with additional context (`timestamp`, `path`, etc.).
 
-### **3. Pagination and Sorting**
+### **3. Logging**
+Logging has been abstracted using **Spring AOP**:
+- Logs are automatically generated for method entry, exit, and exceptions in services.
+
+### **4. Pagination and Sorting**
 Endpoints support `page`, `size`, and `sort` parameters for pagination:
 ```http
 GET /clients?page=0&size=5&sort=name,asc
@@ -161,14 +172,15 @@ GET /clients?page=0&size=5&sort=name,asc
 ---
 
 ## **Roadmap**
+
 1. **Caching**:
    - Use Spring Cache to improve performance in frequently accessed endpoints.  
-2. **Rate Limiting**:
-   - Implement per-IP request limits on critical endpoints.  
-3. **Expand Tests**:
+2. **Expand Tests**:
    - Add unit and integration tests using JUnit and Mockito.  
-4. **Monitoring**:
-   - Integrate Spring Boot Actuator for tracking health and metrics.
+3. **Monitoring**:
+   - Integrate Spring Boot Actuator for tracking health and metrics.  
+4. **Performance Optimization**:
+   - Optimize database queries with indexes for frequently accessed data.
 
 ---
 
@@ -187,4 +199,4 @@ Contributions are welcome! To contribute:
 
 ## **Contact**
 - **Author:** Joedson Mendes de Amorim  
-- **Email:** [joedsondeamorim@outlook.com](mailto:joedsondeamorim@outlook.com)
+- **Email:** [[joedsondeamorim@outlook.com](mailto:joedsondeamorim@outlook.com)](mailto:joedsondeamorim@outlook.com)
