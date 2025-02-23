@@ -199,4 +199,4 @@ Contributions are welcome! To contribute:
 
 ## **Contact**
 - **Author:** Joedson Mendes de Amorim  
-- **Email:** [[joedsondeamorim@outlook.com](mailto:joedsondeamorim@outlook.com)](mailto:joedsondeamorim@outlook.com)
+- **Email:** [joedsondeamorim@outlook.com](mailto:joedsonfera@hotmail.com)
